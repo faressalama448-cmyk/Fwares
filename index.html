@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000308">
+<title>أبو الفوارس | PROJECT GHOST</title>
+<style>
+:root{--b:#18a8ff;--c:#6fe9ff;--g:#00f58c;--r:#ff2440;--bg:#000308;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#07172e,#02060f 55%,#000);color:#cfeaff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none;z-index:50}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000 100%);pointer-events:none;z-index:49}
+.wrap{max-width:760px;margin:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.box{position:relative;border:1px solid #0e6fb0;border-radius:6px;background:rgba(2,10,22,.88);padding:14px;box-shadow:0 0 18px rgba(24,168,255,.25),inset 0 0 24px rgba(24,168,255,.08);opacity:0;transform:translateY(12px);transition:.7s}
+.box.on{opacity:1;transform:none}
+.box::before,.box::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--c)}
+.box::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.box::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.mono{font-family:Consolas,Menlo,monospace;direction:ltr;text-align:left}
+.bar{display:flex;justify-content:space-between;font-size:12px;color:var(--c);margin-bottom:10px;letter-spacing:1px}
+.on-dot{color:var(--g);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.head{display:grid;grid-template-columns:1.1fr 1.2fr .8fr;align-items:center;gap:6px}
+#term{font-size:11.5px;line-height:1.9;color:#8fc6ee;min-height:130px}
+#term .ok{color:var(--g)}#term b{color:var(--c);font-weight:400}
+.title{text-align:center}
+.title svg{width:56px;filter:drop-shadow(0 0 8px var(--b))}
+.title h1{margin:0;font-size:clamp(34px,10vw,58px);color:#b9cbd9;text-shadow:0 0 18px var(--b),0 0 40px #0066ff;letter-spacing:1px}
+.title small{color:var(--c);font-size:10px;letter-spacing:3px}
+.hood svg{width:100%;filter:drop-shadow(0 0 14px #0a6cff)}
+.scan{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:center}
+.ring{width:90px;height:90px;border-radius:50%;border:3px dashed var(--b);display:grid;place-items:center;animation:sp 6s linear infinite;box-shadow:0 0 18px var(--b)}
+.ring i{width:30px;height:54px;border:2px solid var(--c);border-radius:6px;animation:sp 6s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chk{list-style:none;margin:0;padding:0;font-size:13px;line-height:2}
+.chk li{opacity:.3;transition:.4s}.chk li.d{opacity:1}
+.chk li::after{content:"";}
+.chk li.d::before{content:"✔ ";color:var(--g)}
+.pct{text-align:center}
+#pc{font-size:clamp(34px,10vw,52px);font-weight:bold;color:var(--c);text-shadow:0 0 14px var(--b)}
+.meter{height:14px;border:1px solid var(--b);margin:6px 0;background:#04101e}
+#fl{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--b) 0 5px,#0b3b66 5px 7px);transition:width .3s}
+#ok{color:var(--g);font-size:13px;min-height:20px}
+.ana{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center}
+canvas{width:100%;height:110px;background:rgba(0,40,80,.15);border:1px solid #0a4a78}
+#hex{height:96px;overflow:hidden;margin-top:8px;font-size:10px;line-height:1.5;color:#2f7fb5;word-break:break-all;border:1px solid #0a4a78;padding:4px;background:#020a14}
+#data{max-height:250px;overflow-y:auto;font-size:11.5px;line-height:1.75;border:1px solid #0e5a90;padding:10px;background:#030d1a}
+#data div{opacity:0;transition:.5s}#data div.d{opacity:1}
+#data span{color:#6aa8d0}#data b{color:var(--c);font-weight:400}
+.fin{text-align:center;border-color:#7a1426;box-shadow:0 0 28px rgba(255,36,64,.3),inset 0 0 30px rgba(255,36,64,.08)}
+.fin .bar{color:var(--r);justify-content:center}
+.stamp{display:inline-block;border:4px solid var(--r);color:var(--r);font:900 clamp(30px,10vw,54px) Consolas,monospace;padding:2px 14px;transform:rotate(-6deg) scale(2.4);opacity:0;letter-spacing:3px;margin:6px 0 14px;transition:.35s cubic-bezier(.2,1.6,.4,1);text-shadow:0 0 12px var(--r)}
+.fin.go .stamp{opacity:.95;transform:rotate(-6deg) scale(1)}
+.msg{min-height:130px;line-height:2.1;font-size:clamp(17px,4.6vw,22px)}
+.msg .big{display:block;font-size:clamp(24px,7vw,34px);color:#fff;text-shadow:0 0 14px var(--r)}
+.msg .eye{display:block;font-size:34px;animation:bl 2s infinite}
+.msg .dim{color:#8aa0b5;font-size:14px}
+.foot{display:flex;justify-content:space-between;font-size:11px;color:#4f93c2;padding:0 4px;letter-spacing:1px}
+.glitch{animation:gl .25s steps(2) 6}
+@keyframes gl{0%{transform:translate(0)}25%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}50%{transform:translate(5px,-2px)}75%{transform:translate(-2px,-3px);filter:invert(.15)}100%{transform:none}}
+#flash{position:fixed;inset:0;background:var(--r);opacity:0;pointer-events:none;z-index:60;transition:opacity .15s}
+#again{display:none;margin:14px auto 0;background:none;border:1px solid #4a1a24;color:#7a4a55;padding:8px 16px;font:12px Consolas,monospace;cursor:pointer}
+@media(max-width:560px){.head{grid-template-columns:1fr 1fr}.hood{display:none}.scan{grid-template-columns:70px 1fr}.pct{grid-column:1/-1}.ring{width:70px;height:70px}.ana{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div class="wrap" id="app">
+  <section class="box" id="p1">
+    <div class="bar mono"><span>PROJECT : AL-FUWARIS</span><span>STATUS : <span class="on-dot">ONLINE ●</span></span></div>
+    <div class="head">
+      <div id="term" class="mono"></div>
+      <div class="title">
+        <svg viewBox="0 0 100 60" fill="none" stroke="#6fe9ff" stroke-width="3" stroke-linejoin="round"><path d="M8 52L14 14l22 20L50 6l14 28 22-20 6 38z"/><path d="M8 52h84"/></svg>
+        <h1>أبو الفوارس</h1>
+        <small class="mono">— SYSTEM ACCESS —</small>
+      </div>
+      <div class="hood">
+        <svg viewBox="0 0 120 150"><defs><radialGradient id="h" cx="50%" cy="35%"><stop offset="0" stop-color="#0d2a55"/><stop offset="1" stop-color="#02060f"/></radialGradient></defs><path d="M60 6C30 10 14 50 14 90c0 30-12 45-14 60h120c-2-15-14-30-14-60C106 50 90 10 60 6z" fill="url(#h)" stroke="#18a8ff" stroke-width="1.5"/><ellipse cx="60" cy="70" rx="26" ry="34" fill="#000"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="box" id="p2">
+    <div class="bar mono"><span>&gt;&gt; SCANNING DEVICE...</span><span id="spin">◐</span></div>
+    <div class="scan">
+      <div class="ring"><i></i></div>
+      <ul class="chk" id="chk">
+        <li>فحص الاتصال بالشبكة ...</li><li>تحليل البيانات ...</li><li>مراقبة النشاط ...</li><li>تحديد الموقع التقريبي ...</li><li>تقييم مستوى الخطورة ...</li>
+      </ul>
+      <div class="pct"><div id="pc" class="mono">0%</div><div class="meter"><div id="fl"></div></div><div id="ok"></div></div>
+    </div>
+  </section>
+
+  <section class="box" id="p3">
+    <div class="bar mono"><span>&gt;&gt; ANALYZING RESULTS...</span><span>●●●</span></div>
+    <div class="ana">
+      <div><canvas id="ecg" width="400" height="110"></canvas><div id="hex" class="mono"></div></div>
+      <div id="data"></div>
+    </div>
+  </section>
+
+  <section class="box fin" id="p4">
+    <div class="bar mono"><span>⚠ النتيجة النهائية ⚠</span></div>
+    <div class="stamp">HACKED</div>
+    <div class="msg" id="msg"></div>
+    <button id="again">[ RESTART ]</button>
+  </section>
+
+  <div class="foot mono"><span>PROJECT GHOST // BY : UNKNOWN</span><span>STAY COOL ...</span></div>
+</div>
+
+<script>
+const TARGET = 'رومي';           // غيّر الاسم من هنا
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// معلومات حقيقية من متصفح الشخص نفسه، بتتعرض على شاشته بس ومش بتتبعت لأي مكان
+const hx = n => Array.from({length:n},()=>Math.floor(Math.random()*16).toString(16)).join('').toUpperCase();
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const mac = () => Array.from({length:6},()=>hx(2)).join(':');
+const ip6 = () => Array.from({length:6},()=>hx(4).toLowerCase()).join(':');
+const digits = n => Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+async function localInfo(){
+  const ua = navigator.userAgent;
+  const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : /Linux/i.test(ua) ? 'Linux' : 'Unknown';
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Unknown';
+  let bat = 'N/A';
+  try{ if(navigator.getBattery){ const b = await navigator.getBattery(); bat = Math.round(b.level*100)+'%'+(b.charging?' ⚡':''); } }catch(e){}
+  let tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+  return [
+    ['الهدف', TARGET],
+    ['النظام', os+' / '+br],
+    ['الشاشة', screen.width+'×'+screen.height],
+    ['اللغة', navigator.language || '—'],
+    ['المنطقة الزمنية', tz || '—'],
+    ['البطارية', bat],
+    ['الاتصال', navigator.onLine ? 'ONLINE' : 'OFFLINE'],
+    ['المعالج', (navigator.hardwareConcurrency||8)+' CORES / ARM-v8 // 0x'+hx(8)],
+    ['MAC', mac()],
+    ['DEVICE UID', hx(8)+'-'+hx(4)+'-'+hx(4)+'-'+hx(12)],
+    ['IMEI-HASH', 'sha256:'+hx(24).toLowerCase()+'…'],
+    ['IPv6 NODE', ip6()],
+    ['CELL TOWER', 'LAC '+digits(4)+' / CID '+digits(6)],
+    ['SSL FINGERPRINT', hx(2)+':'+hx(2)+':'+hx(2)+':'+hx(2)+':'+hx(2)+':'+hx(2)+':…'],
+    ['OPEN PORTS', pick(['22','80','443','5555','8080'])+', '+pick(['21','53','3389','8443','9001'])+', '+pick(['23','445','1723','6881','31337'])],
+    ['KERNEL', 'ghost-'+digits(1)+'.'+digits(2)+'.'+digits(1)+'-x'+hx(3)],
+    ['SESSION TOKEN', 'eyJ'+hx(18)+'.'+hx(12)+'…'],
+    ['PACKETS CAPTURED', String(Math.floor(40000+Math.random()*900000))],
+    ['ENCRYPTION KEY', 'RSA-4096 :: '+hx(10)+'…'],
+    ['BEHAVIOR INDEX', (Math.random()*9+1).toFixed(3)+' / θ-'+digits(3)],
+    ['TRACE ID', 'GHOST-'+hx(6)],
+    ['THREAT LEVEL', 'ΩΩΩ  ELEVATED']
+  ];
+}
+
+// ECG
+const cv = $('ecg'), cx = cv.getContext('2d'); let ecgOn = false, x = 0; const ys = [];
+function ecg(){
+  if(!ecgOn) return;
+  const t = x % 100; let y = 55;
+  if(t>30&&t<34) y = 55-10; else if(t>=34&&t<38) y = 55+8; else if(t>=38&&t<42) y = 55-48; else if(t>=42&&t<46) y = 55+40; else if(t>=46&&t<50) y = 55; else if(t>60&&t<74) y = 55-8*Math.sin((t-60)/14*Math.PI);
+  ys.push(y+(Math.random()*2-1)); x += 3; if(ys.length>134) ys.shift();
+  cx.clearRect(0,0,400,110); cx.strokeStyle='#18a8ff'; cx.lineWidth=2; cx.shadowColor='#18a8ff'; cx.shadowBlur=8; cx.beginPath();
+  ys.forEach((v,i)=>i?cx.lineTo(i*3,v):cx.moveTo(0,v)); cx.stroke();
+  requestAnimationFrame(ecg);
+}
+
+async function typeLine(el, html, cls){
+  const d = document.createElement('div'); if(cls) d.className = cls; d.innerHTML = '&gt; '+html; el.appendChild(d); await sleep(650);
+}
+
+async function run(){
+  const app = $('app'); ['p1','p2','p3','p4'].forEach(i=>$(i).classList.remove('on'));
+  $('term').innerHTML=''; $('data').innerHTML=''; $('msg').innerHTML=''; $('p4').classList.remove('go'); $('again').style.display='none';
+  [...$('chk').children].forEach(l=>l.classList.remove('d')); $('pc').textContent='0%'; $('fl').style.width='0'; $('ok').textContent=''; ys.length=0; ecgOn=false;
+  const info = await localInfo();
+
+  await sleep(900); $('p1').classList.add('on'); await sleep(900);
+  const t = $('term');
+  await typeLine(t,'Initializing system...');
+  await typeLine(t,'Connecting to device...');
+  await typeLine(t,'Device found : <b>'+(/[A-Za-z]/.test(TARGET)?TARGET:'ROMY')+'</b>');
+  await typeLine(t,'Checking security level...');
+  await typeLine(t,'Bypassing restrictions...');
+  await typeLine(t,'Access granted ✔','ok');
+
+  await sleep(700); $('p2').classList.add('on'); await sleep(800);
+  const lis = [...$('chk').children];
+  for(let i=0;i<lis.length;i++){
+    for(let k=0;k<20;k++){ const p = Math.min(100,Math.round((i*20+k+1))); $('pc').textContent=p+'%'; $('fl').style.width=p+'%'; await sleep(28+Math.random()*30); }
+    lis[i].classList.add('d'); await sleep(250);
+  }
+  $('ok').textContent = '[ ✔ تم الفحص بنجاح ]'; await sleep(1100);
+
+  $('p3').classList.add('on'); ecgOn = true; ecg(); const hexEl = $('hex'); setInterval(()=>{ hexEl.textContent = '0x'+hx(4)+' '+hx(40)+' '+hexEl.textContent.slice(0,420); }, 120); await sleep(900);
+  const dt = $('data');
+  for(const [k,v] of info){ const d = document.createElement('div'); d.innerHTML = '<span>'+k+' :</span> <b>'+v+'</b>'; dt.appendChild(d); await sleep(40); d.classList.add('d'); dt.scrollTop = dt.scrollHeight; await sleep(420); }
+  await sleep(1400);
+
+  $('p4').classList.add('on'); await sleep(900);
+  $('flash').style.opacity=.55; app.classList.add('glitch'); await sleep(150); $('flash').style.opacity=0;
+  $('p4').classList.add('go'); await sleep(1200); app.classList.remove('glitch');
+
+  const m = $('msg');
+  const lines = [
+    ['','..'+TARGET+'، كنا ننتظرك'],
+    ['big','تم الاختراق بنجاح!'],
+    ['','كل شيء على جهازك أصبح أمامنا الآن.'],
+    ['dim','لا تغلقي الصفحة... ولا تتجاهلي هذا الأمر.'],
+    ['eye','👁'],
+    ['','أنتِ الآن تحت مراقبتنا دائماً.'],
+    ['dim','— صديقك المجهول']
+  ];
+  for(const [c,txt] of lines){ const s = document.createElement('span'); s.className = c; s.style.display='block'; s.style.opacity=0; s.style.transition='opacity 1.4s'; s.textContent = txt; m.appendChild(s); await sleep(60); s.style.opacity=1; await sleep(1700); }
+  $('again').style.display='block';
+}
+$('again').onclick = run;
+run();
+</script>
+</body>
+</html>
